@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Для моей любимой ❤️</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a0b2e, #2d1b4e, #4a2c6a);
+            padding: 20px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.07);
+            backdrop-filter: blur(12px);
+            border-radius: 40px;
+            padding: 40px 30px;
+            max-width: 500px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 215, 215, 0.1);
+            transition: transform 0.3s ease;
+            border: 1px solid rgba(255, 200, 200, 0.15);
+        }
+
+        .heart-container {
+            margin-bottom: 20px;
+        }
+
+        .heart {
+            font-size: 80px;
+            display: inline-block;
+            animation: heartbeat 1.3s ease-in-out infinite;
+            filter: drop-shadow(0 0 20px rgba(255, 80, 120, 0.5));
+            cursor: default;
+            transition: transform 0.2s;
+        }
+
+        .heart:hover {
+            animation-play-state: paused;
+            transform: scale(1.1);
+        }
+
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            14% { transform: scale(1.2); }
+            28% { transform: scale(1); }
+            42% { transform: scale(1.15); }
+            56% { transform: scale(1); }
+        }
+
+        h1 {
+            color: #ffe2f0;
+            font-size: 28px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 10px rgba(255, 100, 150, 0.3);
+        }
+
+        .subtitle {
+            color: #d4b5d9;
+            font-size: 16px;
+            opacity: 0.9;
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+
+        .timer-block {
+            background: rgba(0, 0, 0, 0.25);
+            border-radius: 60px;
+            padding: 15px 20px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .timer-label {
+            color: #bda0c4;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 300;
+        }
+
+        #days-counter {
+            font-size: 42px;
+            font-weight: 700;
+            color: #ffb6d9;
+            line-height: 1.2;
+            text-shadow: 0 0 30px rgba(255, 120, 180, 0.3);
+        }
+
+        #days-counter small {
+            font-size: 18px;
+            font-weight: 300;
+            color: #d9b0d9;
+            margin-left: 8px;
+        }
+
+        .btn-love {
+            background: linear-gradient(145deg, #ff6b9d, #ee3a7a);
+            border: none;
+            padding: 14px 40px;
+            border-radius: 60px;
+            color: white;
+            font-size: 18px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            cursor: pointer;
+            box-shadow: 0 8px 25px rgba(238, 58, 122, 0.4);
+            transition: all 0.25s ease;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            width: 100%;
+        }
+
+        .btn-love:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 12px 35px rgba(238, 58, 122, 0.6);
+            background: linear-gradient(145deg, #ff7aaa, #f04482);
+        }
+
+        .btn-love:active {
+            transform: scale(0.96);
+        }
+
+        .secret-message {
+            margin-top: 15px;
+            padding: 20px 15px;
+            background: rgba(255, 215, 235, 0.08);
+            border-radius: 24px;
+            border-left: 4px solid #ff7aaa;
+            opacity: 0;
+            max-height: 0;
+            overflow: hidden;
+            transition: opacity 0.6s ease, max-height 0.8s ease, padding 0.4s ease;
+            color: #f0dcec;
+            font-size: 17px;
+            line-height: 1.6;
+            font-weight: 300;
+        }
+
+        .secret-message.show {
+            opacity: 1;
+            max-height: 300px;
+            padding: 20px 15px;
+        }
+
+        .secret-message span {
+            font-weight: 600;
+            color: #ffb0d0;
+        }
+
+        .footer-note {
+            margin-top: 25px;
+            font-size: 13px;
+            color: #6f5580;
+            letter-spacing: 0.5px;
+        }
+        
+        @media (max-width: 450px) {
+            .card { padding: 30px 20px; }
+            h1 { font-size: 22px; }
+            .heart { font-size: 60px; }
+            #days-counter { font-size: 34px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        
+        <!-- Сердце -->
+        <div class="heart-container">
+            <div class="heart" id="heartEmoji">❤️</div>
+        </div>
+
+        <h1>Ты — моё всё</h1>
+        <p class="subtitle">Каждый день с тобой — это моя маленькая мечта</p>
+
+        <div class="timer-block">
+            <div class="timer-label">Мы вместе уже</div>
+            <div id="days-counter">
+                0 <small>дней</small>
+            </div>
+        </div>
+
+        <button class="btn-love" id="revealBtn">🌹 Нажми, если любишь</button>
+
+        <div class="secret-message" id="secretMessage">
+            Я люблю тебя больше, чем все звёзды на небе. <br>
+            Ты — самое лучшее, что случалось со мной. <br>
+            <span>Твоя улыбка — мой рассвет.</span> ❤️
+        </div>
+
+        <div class="footer-note">сделано специально для тебя</div>
+    </div>
+
+    <script>
+        const startDate = new Date('2025-12-16');
+
+        function updateDays() {
+            const now = new Date();
+            const diffTime = now - startDate;
+            const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+            
+            if (diffDays >= 0) {
+                document.getElementById('days-counter').innerHTML = diffDays + ' <small>дня</small>';
+            } else {
+                document.getElementById('days-counter').innerHTML = '0 <small>дней</small>';
+            }
+        }
+
+        updateDays(); 
+
+        const btn = document.getElementById('revealBtn');
+        const secret = document.getElementById('secretMessage');
+
+        btn.addEventListener('click', function() {
+            secret.classList.toggle('show');
+            
+            if (secret.classList.contains('show')) {
+                btn.textContent = '💖 Я знаю, что ты тоже любишь!';
+                document.getElementById('heartEmoji').style.transform = 'scale(1.4)';
+                setTimeout(() => {
+                    document.getElementById('heartEmoji').style.transform = 'scale(1)';
+                }, 300);
+            } else {
+                btn.textContent = '🌹 Нажми, если любишь';
+            }
+        });
+
+        document.getElementById('heartEmoji').addEventListener('dblclick', function() {
+            this.style.animation = 'none';
+            this.style.transform = 'scale(1.8)';
+            this.style.transition = 'all 0.2s';
+            setTimeout(() => {
+                this.style.transform = 'scale(1)';
+                this.style.animation = 'heartbeat 1.3s ease-in-out infinite';
+            }, 400);
+        });
+
+        console.log('❤️ Ты лучшая! ❤️');
+    </script>
+
+</body>
+</html>
